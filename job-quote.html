@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job quote calculator (labour + materials markup + minimum charge)</title><meta name="description" content="Free handyman and trade job quote calculator: labour hours x rate, materials with markup, minimum call-out charge.">
+<link rel="stylesheet" href="style.css"></head><body>
+<p><a href="./">Trade calculators</a></p>
+<h1>Job quote calculator</h1>
+<p>For handyman and small trade jobs: labour, materials with your markup, and a minimum charge.</p>
+<label for="h">Labour hours</label><input id="h" data-label="Labour hours" type="number" step="0.25" min="0" value="3.5">
+<label for="rate">Hourly rate ($)</label><input id="rate" data-label="Hourly rate" type="number" step="0.01" min="0" value="65">
+<label for="mat">Materials cost ($)</label><input id="mat" data-label="Materials cost" type="number" step="0.01" min="0" value="120">
+<label for="mk">Materials markup (%)</label><input id="mk" data-label="Materials markup" type="number" step="0.1" min="0" value="20">
+<label for="min">Minimum charge ($)</label><input id="min" data-label="Minimum charge" type="number" step="0.01" min="0" value="150">
+<button onclick="run()">Calculate quote</button>
+<div class="out" id="out" aria-live="polite"></div>
+<h2>Formula</h2>
+<p class="formula">labour = hours &times; rate<br>materials = cost &times; (1 + markup% / 100)<br>total = max(labour + materials, minimum charge)<br>Each money line is rounded half-up to the cent.</p>
+<script src="calc.js"></script>
+<script>
+function run(){
+  var r=readAll({h:{positive:true},rate:{positive:true},mat:{},mk:{},min:{}});
+  if(r.errs.length) return show('out',r.errs);
+  var v=r.vals,q=quoteCalc(v.h,v.rate,v.mat,v.mk,v.min);
+  show('out',[],'Labour: '+money(q.labour)+'<br>Materials with markup: '+money(q.materials)+'<br>Subtotal: '+money(q.subtotal)+
+   '<br><strong>Quote total: '+money(q.total)+'</strong>'+(q.minApplied?' (minimum charge applies)':''));
+}
+run();
+</script>
+<footer>Free, no sign-up; everything is calculated in your browser and nothing is sent anywhere. Made by <a href="https://steady-trades.pages.dev/">Steady Trades</a>. Source: <a href="https://github.com/Goodvibes34/trade-calculators">github.com/Goodvibes34/trade-calculators</a>. These are estimating aids, not tax or legal advice.</footer></body></html>
