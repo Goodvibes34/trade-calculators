@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hourly rate calculator for tradespeople and freelancers</title><meta name="description" content="Free hourly rate calculator: target income plus overhead divided by billable hours.">
+<link rel="stylesheet" href="style.css"></head><body>
+<p><a href="./">Trade calculators</a></p>
+<h1>Hourly rate calculator</h1>
+<p>What you need to charge per billable hour to reach a yearly income after business overhead.</p>
+<label for="inc">Target yearly income ($)</label><input id="inc" data-label="Target yearly income" type="number" step="100" min="0" value="60000">
+<label for="ovh">Yearly overhead ($) - van, tools, insurance, phone, software</label><input id="ovh" data-label="Yearly overhead" type="number" step="100" min="0" value="15000">
+<label for="hpw">Billable hours per week</label><input id="hpw" data-label="Billable hours per week" type="number" step="0.5" min="0" value="30">
+<label for="wks">Working weeks per year</label><input id="wks" data-label="Working weeks per year" type="number" step="1" min="0" max="52" value="46">
+<button onclick="run()">Calculate rate</button>
+<div class="out" id="out" aria-live="polite"></div>
+<h2>Formula</h2>
+<p class="formula">billable hours = hours per week &times; weeks per year<br>rate = (income + overhead) / billable hours<br>Rounded half-up to the cent. Billable hours are the hours you can invoice, not travel, quoting or admin time.</p>
+<script src="calc.js"></script>
+<script>
+function run(){
+  var r=readAll({inc:{positive:true},ovh:{},hpw:{positive:true},wks:{positive:true}});
+  if(!r.errs.length && r.vals.wks>52) r.errs.push('Working weeks per year: at most 52.');
+  if(!r.errs.length && r.vals.hpw>168) r.errs.push('Billable hours per week: at most 168.');
+  if(r.errs.length) return show('out',r.errs);
+  var v=r.vals,q=rateCalc(v.inc,v.ovh,v.hpw,v.wks);
+  show('out',[],'Billable hours per year: '+q.billable.toLocaleString('en-US')+'<br><strong>Hourly rate needed: '+money(q.rate)+'</strong>');
+}
+run();
+</script>
+<footer>Free, no sign-up; everything is calculated in your browser and nothing is sent anywhere. Made by <a href="https://steady-trades.pages.dev/">Steady Trades</a>. Source: <a href="https://github.com/Goodvibes34/trade-calculators">github.com/Goodvibes34/trade-calculators</a>. These are estimating aids, not tax or legal advice.</footer></body></html>
