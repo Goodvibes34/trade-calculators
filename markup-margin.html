@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Markup and margin calculator</title><meta name="description" content="Free markup and margin calculator: selling price from cost and markup, and price for a target margin.">
+<link rel="stylesheet" href="style.css"></head><body>
+<p><a href="./">Trade calculators</a></p>
+<h1>Markup and margin calculator</h1>
+<p>Markup is profit as a share of cost; margin is profit as a share of the selling price. 25% markup is a 20% margin.</p>
+<label for="cost">Cost ($)</label><input id="cost" data-label="Cost" type="number" step="0.01" min="0" value="100">
+<label for="mk">Markup (%)</label><input id="mk" data-label="Markup" type="number" step="0.1" min="0" value="25">
+<label for="mg">Or target margin (%)</label><input id="mg" data-label="Target margin" type="number" step="0.1" min="0" max="99.9" value="20">
+<button onclick="run()">Calculate</button>
+<div class="out" id="out" aria-live="polite"></div>
+<h2>Formula</h2>
+<p class="formula">price = cost &times; (1 + markup% / 100)<br>margin% = (price - cost) / price &times; 100<br>price for a target margin = cost / (1 - margin% / 100)<br>Prices rounded half-up to the cent.</p>
+<script src="calc.js"></script>
+<script>
+function run(){
+  var r=readAll({cost:{positive:true},mk:{},mg:{max:100}});
+  if(r.errs.length) return show('out',r.errs);
+  var v=r.vals,q=marginCalc(v.cost,v.mk);
+  show('out',[],'At '+v.mk+'% markup: price '+money(q.price)+', profit '+money(q.profit)+', <strong>margin '+q.marginPct.toFixed(2)+'%</strong>'+
+   '<br>For a '+v.mg+'% margin: <strong>price '+money(priceForMargin(v.cost,v.mg))+'</strong>');
+}
+run();
+</script>
+<footer>Free, no sign-up; everything is calculated in your browser and nothing is sent anywhere. Made by <a href="https://steady-trades.pages.dev/">Steady Trades</a>. Source: <a href="https://github.com/Goodvibes34/trade-calculators">github.com/Goodvibes34/trade-calculators</a>. These are estimating aids, not tax or legal advice.</footer></body></html>
