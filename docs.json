@@ -1,0 +1,15 @@
+{
+  "name": "Steady Trades calculators",
+  "description": "Plain explanations of the formulas behind three free trade calculators.",
+  "sidebar": [
+    {
+      "group": "Calculators",
+      "pages": [
+        { "title": "Overview", "href": "/" },
+        { "title": "Job quote", "href": "/job-quote" },
+        { "title": "Hourly rate", "href": "/hourly-rate" },
+        { "title": "Markup vs margin", "href": "/markup-vs-margin" }
+      ]
+    }
+  ]
+}
