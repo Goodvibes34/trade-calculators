@@ -1,0 +1,45 @@
+---
+title: Job quote
+description: How the job quote calculator turns hours, rate, materials and markup into a quote total.
+---
+
+# Job quote
+
+For a handyman or small trade job: labour, materials with your markup, and a minimum charge.
+
+## Formula
+
+```text
+labour    = hours x hourly rate
+materials = materials cost x (1 + markup% / 100)
+subtotal  = labour + materials
+total     = the larger of subtotal and the minimum charge
+```
+
+Each money line is rounded half-up to the cent. Hours and rate must be greater than 0, and no input may be negative.
+
+## Example 1 (made-up numbers)
+
+Hours 3, rate $60, materials cost $80, markup 20%, minimum charge $150.
+
+- Labour: 3 x 60 = $180.00
+- Materials: 80 x 1.20 = $96.00
+- Subtotal: $276.00
+- Total: $276.00 (above the minimum, so the minimum is not applied)
+
+## Example 2 (made-up numbers)
+
+Hours 1.5, rate $60, materials cost $20, markup 15%, minimum charge $150.
+
+- Labour: 1.5 x 60 = $90.00
+- Materials: 20 x 1.15 = $23.00
+- Subtotal: $113.00
+- Total: $150.00 (the minimum charge applies)
+
+## Try it
+
+[Open the job quote calculator](https://steadytrades.usefulgoodsco.com/). Source: [calc.js](https://github.com/Goodvibes34/trade-calculators/blob/main/calc.js).
+
+These are estimating aids, not pricing, tax or legal advice.
+
+Written with AI assistance.
