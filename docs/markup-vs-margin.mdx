@@ -1,0 +1,51 @@
+---
+title: Markup vs margin
+description: The difference between markup and margin, with the formulas the calculator uses.
+---
+
+# Markup vs margin
+
+Markup is a percentage of your cost. Margin is a percentage of your selling price. The same sale has a different number for each.
+
+## Formulas
+
+```text
+price               = cost x (1 + markup% / 100)
+profit              = price - cost
+margin%             = profit / price x 100
+price for a margin  = cost / (1 - margin% / 100)
+```
+
+Money is rounded half-up to the cent, and margin to two decimals.
+
+## Example 1: from a markup (made-up numbers)
+
+Cost $80, markup 25%.
+
+- Price: 80 x 1.25 = $100.00
+- Profit: 100 - 80 = $20.00
+- Margin: 20 / 100 = 20%
+
+A 25% markup is a 20% margin.
+
+## Example 2: from a markup (made-up numbers)
+
+Cost $50, markup 40%.
+
+- Price: 50 x 1.40 = $70.00
+- Profit: $20.00
+- Margin: 20 / 70 = 28.57%
+
+## Example 3: price for a target margin (made-up numbers)
+
+Cost $80, target margin 30%.
+
+- Price: 80 / (1 - 0.30) = 80 / 0.70 = $114.29 (114.2857... rounded)
+
+## Try it
+
+[Open the markup and margin calculator](https://steadytrades.usefulgoodsco.com/). Source: [calc.js](https://github.com/Goodvibes34/trade-calculators/blob/main/calc.js).
+
+These are estimating aids, not pricing, tax or legal advice.
+
+Written with AI assistance.
